@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension method="upgrade" type="plugin" group="content">
+    <name>Content - Auto Title</name>
+    <version>1.0.0</version>
+    <creationDate>2026-03</creationDate>
+    <author>Gideon Fiadowu Norkplim</author>
+    <authorEmail>your-email@example.com</authorEmail>
+    <license>GNU GPL v2 or later</license>
+    <description>This plugin adds a default title for new articles using AJAX.</description>
+
+    <namespace path="src">Joomla\Plugin\Content\AutoTitle</namespace>
+
+    <files>
+        <folder plugin="autotitle">services</folder>
+        <folder plugin="autotitle">src</folder>
+        <folder>media</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="default_title_text"
+                    type="text"
+                    label="Default Title Text"
+                    description="This text will be used as the default title for new articles"
+                    size="50"
+                    default="My New Article"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

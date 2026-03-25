@@ -1,0 +1,41 @@
+<?php
+
+namespace Joomla\Plugin\Content\AutoTitle\Extension;
+
+use Joomla\CMS\Event\Content\PrepareFormEvent;
+use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\Event\SubscriberInterface;
+
+final class AutoTitle extends CMSPlugin implements SubscriberInterface
+{
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            'onContentPrepareForm' => 'prepareForm',
+        ];
+    }
+
+    public function prepareForm(PrepareFormEvent $event): void
+    {
+        $form = $event->getForm();
+        $context = $event->getContext();
+
+        // Only run for new article form
+        if ($context !== 'com_content.article') {
+            return;
+        }
+
+        // Load our parameter into the form
+        $form->loadFile(__DIR__ . '/../../../../../autotitle.xml', false, '//config');
+    }
+
+    // Simple AJAX handler to return the parameter value
+    public function onAjaxAutotitle()
+    {
+        // Return the default title from plugin params
+        return [
+            'success' => true,
+            'default_title' => $this->params->get('default_title_text', 'My New Article')
+        ];
+    }
+}
